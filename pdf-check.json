@@ -1,0 +1,36 @@
+{
+  "pages": 12,
+  "page_chars": [
+    1915,
+    3181,
+    3071,
+    2948,
+    3132,
+    3284,
+    3546,
+    2622,
+    3302,
+    2717,
+    3097,
+    1317
+  ],
+  "source_sha256": "4fd58998c47075cc8b9f5c7a0417c707db522e34563bab38f1ea00cc8f69b11e",
+  "pdf_sha256": "07e0dbf0a05d7474d2f052231fe2cd74b936c2009a52f339b2486ec6a7e29fae",
+  "checks": {
+    "notation appears exactly once in contents": true,
+    "one notation heading": true,
+    "unique labels": true,
+    "all equation and section references": true,
+    "references and bibliography agree": true,
+    "all pages have content": true,
+    "no unresolved text": true,
+    "no local paths or private identifiers": true,
+    "no embedded files": true,
+    "all fonts embedded": true,
+    "declarations present": true,
+    "funding block equals release source": true,
+    "no text outside page": true,
+    "no prohibited links": true,
+    "clean final LaTeX log": true
+  }
+}

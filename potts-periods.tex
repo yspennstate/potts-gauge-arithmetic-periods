@@ -1,0 +1,837 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+% All figures are drawn directly in TikZ. No EPS conversion is needed.
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Yitzchak Shmalo},pdftitle={Arithmetic periods in the density jump at the Potts gauge transition}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\setlength{\emergencystretch}{1.8em}
+\title[Arithmetic periods at the Potts gauge transition]{Arithmetic periods in the density jump\\ at the Potts gauge transition}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\date{29 December 2026}
+\thanks{Work done while in research partnership with Axia (BRAG Research Partnership).}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+Consider the cyclic Potts gauge model with $k$-cell interactions on $\Z^d$,
+where $2\le k<d$.
+The jump of the open-cell density has a large-$q$ expansion in powers of $q^{-1/d}$
+with periodic coefficients. We identify their least common period through
+each order as the least common multiple of the torsion exponents of a finite
+collection of cubical boundary matrices. If $2\le k\le d-2$, these periods
+grow doubly exponentially in the order. A prime power $p^a$ first
+divides the period at an order comparable to $a\log p$. This includes
+$d=2k$, where duality fixes the transition point exactly. For $k=d-1$ all coefficients
+are constant. The same conclusions hold for the jump in the density of
+satisfied interactions.
+\end{abstract}
+\maketitle
+\tableofcontents
+\section{The transition and its arithmetic}\label{ar:start}
+
+If $d=4$ and $k=2$, the cyclic Potts gauge model has its large-$q$
+transition at $\log(1+\sqrt q)$ \cite{Base}. What can be read from the
+size of the discontinuity? We show that its expansion detects the divisibility of the number of
+states by every power of two, and more generally by every prime power.
+At the first order sensitive to a given prime power, the two phases
+contribute with the same sign.
+
+We use the normalization of \cite{Base}. Fix $d\ge3$ and $2\le k<d$.
+Choose the coordinate orientation on every cell of a cubical box. A spin
+configuration is a $(k-1)$-cochain with values in $\Z/q\Z$, where $q\ge2$
+is an integer. Each $k$-cell on which its coboundary vanishes contributes
+a factor $e^\beta$ to the weight. Write
+\[
+ v=e^\beta-1,\qquad t=\log v,\qquad z=q^{-1/d},\qquad
+ \delta=t_c-\frac{k}{d}\log q .
+\]
+Here $t_c$ corresponds to the large-$q$ transition of \cite{Base}.
+Write $P(t)$ for the logarithmic partition function in the thermodynamic
+limit, normalized per $k$-cell and with the product of uniform spin
+measures as reference. Let
+\[
+ J(q)=P'_+(t_c)-P'_-(t_c).
+\]
+At a point of differentiability, $P'$ is the probability that a given
+$k$-cell is open in the random-cluster representation. This definition
+of $J$ does not require choosing a state at coexistence.
+
+For a finite nonempty set $B$ of unit $j$-cells in $\Z^d$, let $A_B$ be the
+integral cellular boundary matrix restricted to the columns in $B$, with
+any consistent choice of orientations. Put
+\[
+ r(B)=\rank_{\Q} A_B,\qquad D_j(B)=d\,r(B)-j|B|,
+ \qquad s(B)=\exp\big(\Tor\coker A_B\big).
+\]
+Here $\exp$ means the exponent of a finite group, with value $1$ for
+the trivial group. Thus $s(B)$ is the largest nonzero Smith invariant
+factor. For $L\ge1$ set
+\begin{equation}\label{ar:period}
+ M_L=\lcm\{s(B): j\in\{k,d-k\},\ D_j(B)\le L\},
+\end{equation}
+with empty least common multiple $1$.
+
+\begin{theorem}\label{ar:main}
+For each $L\ge1$, as the integer $q$ tends to infinity,
+\[
+ J(q)=1+\sum_{n=1}^{L}c_n(q)z^n+O_{d,k,L}(z^{L+1}),
+\]
+where the $c_n$ are rational-valued periodic functions on the integers.
+Their least simultaneous positive period through order $L$ is $M_L$.
+This integer is computable from finitely many connected families of cells.
+
+When $2\le k\le d-2$, the first order $L$ at which $p^a$ divides
+$M_L$ is bounded above and below by positive constants times $a\log p$,
+uniformly over all primes $p$ and positive integers $a$. The constants
+depend only on $d$. In particular every positive integer divides all
+sufficiently late periods, and
+\[
+ \log\log M_L=\Theta_d(L)\qquad (L\to\infty).
+\]
+When $k=d-1$, one has $M_L=1$ for every $L$.
+The same statements, with the same periods, hold for the jump of the
+$\beta$-derivative of the normalized pressure.
+\end{theorem}
+
+An arithmetic obstruction in Potts gauge theory was already identified
+by Aizenman and Fr\"ohlich \cite{AF}, who found topological anomalies
+in the dependence of the free energy on the number of states in
+dimension four and higher. Earlier, Ginsparg, Goldschmidt and Zuber
+\cite[Section 5]{GGZ} computed a finite large-$q$ latent heat series
+for the four-dimensional pure gauge model. Here the question is which
+arithmetic distinctions survive in the jump at coexistence, and at what
+order they first appear. We use a finite-ball expansion developed in work
+on the transition temperature \cite{Cycle}. The required fixed-order
+argument is given in Section~\ref{ar:ratios}.
+
+The finite-volume arithmetic has precedents in the arithmetic Tutte
+quasipolynomial of Br\"and\'en and Moci \cite[Section 7]{BM} and the modular counts
+for cell complexes of Beck, Breuer, Godkin and Martin \cite{BBGM}.
+For the relation of the plaquette random-cluster model to lattice gauge
+theory and topological invariants see Duncan and Schweinhart \cite{DS}.
+Dependence on a residue class in the finite weights need not survive division by a partition
+function or substitution of the transition point. We prove that at
+the first order involving a given prime power, the relevant change in
+the two numerators has one sign. The denominators and the shift of
+the transition point affect that comparison only at higher orders.
+The proof makes no corresponding assertion of nonconstant periods
+for the transition point itself.
+
+\section{Finite families and the order cutoff}\label{ar:finite}
+
+Two $j$-cells are adjacent when they share a $(j-1)$-face. For any $B$
+the connected components use disjoint sets of boundary rows. Consequently
+$D_j$ adds across components and $s(B)$ is the least common multiple of
+their exponents.
+
+\begin{lemma}\label{ar:size}
+For a nonempty family of $m$ cells, $D_j(B)\ge d-j$.
+If $d-j\ge2$, then
+\[
+ D_j(B)\ \ge\ \frac{j(d-j)}{d-1}\,m^{1-1/(d-j)}.
+\]
+If $j=1$ or $j=d-1$, then $s(B)=1$.
+\end{lemma}
+
+\begin{proof}
+Let $n_i$ count the cells using coordinate $i$. These columns are
+independent. In a relation among them, the rows omitting $i$ impose the
+first-difference equation on each line parallel to $i$. Finite support
+then forces all coefficients to vanish. Let $P_i$ be the set of distinct
+projections of cells omitting $i$ onto the other coordinates. Under the
+cellular projection the first $n_i$ boundaries vanish and the rest map
+onto the boundaries of $P_i$. Hence
+\[
+ r(B)\ge n_i+r(P_i),\qquad D_j(B)\ge\sum_i r(P_i),
+\]
+where $\sum_i n_i=jm$. For a fixed cell there are $d-j$ omitted
+coordinates, each with nonempty $P_i$. This proves the first claim.
+
+The same independence argument in dimension $d-1$ gives
+$r(P_i)\ge j|P_i|/(d-1)$ by averaging. Group the cells of $B$ according
+to their $j$ active axes and the lower corner along these axes.
+Within a group, the positions are a finite set $S$ in $\Z^{d-j}$.
+For each omitted axis, images of different surviving groups are
+disjoint, since the active directions and active coordinates are unchanged. By Loomis--Whitney \cite{LW} and the arithmetic-geometric
+mean inequality, the sum of the $d-j$ projection sizes of $S$ is at
+least $(d-j)|S|^{1-1/(d-j)}$. Sum over groups and use
+$\sum_S |S|^\alpha\ge(\sum_S |S|)^\alpha$ for $0<\alpha<1$.
+
+For $j=1$ a spanning forest gives unit pivots. For $j=d-1$ let $K$
+be the union of the closed cells and all their faces in $S^d$.
+Alexander duality gives
+$H^{d-1}(K;\Z)\simeq\widetilde H_0(S^d\setminus K;\Z)$, a free group.
+The integral universal coefficient theorem therefore rules out torsion
+in $H_{d-2}(K;\Z)$ \cite[Theorem 3.2 and Corollary 3.45]{Hatcher}.
+In general the torsion in $\coker A_B$ is the torsion in $H_{j-1}(K;\Z)$,
+since the quotient by this homology group is a subgroup of a free
+chain group. Unused rows add only free summands.
+\end{proof}
+
+Thus one can evaluate \eqref{ar:period} by ignoring the two torsion-free
+degrees and enumerating connected families up to the size bound in
+Lemma~\ref{ar:size}, modulo translations. There are finitely many since
+the adjacency graph has bounded degree. No efficiency claim is needed.
+
+\section{From the two phases to finite ratios}\label{ar:ratios}
+
+\subsection{Inputs from the phase transition}
+We use the free-box representation, the mixed-cube estimate and the
+pressure identity of \cite[Sections 2--4 and 7]{Base}. We recall the
+precise consequences, since uniformity near coexistence matters here.
+At regular $t$ (points of differentiability of $P$), put $\theta(t)=P'(t)$.
+The pressure limits are $P(t)\to0$ as $t\to-\infty$ and
+$P(t)-t+(k/d)\log q\to0$ as $t\to\infty$. Convexity gives
+\begin{equation}\label{ar:match}
+ \delta=\int_{-\infty}^{t_c}\theta(t)\,dt
+          -\int_{t_c}^\infty(1-\theta(t))\,dt,\qquad \delta=o(1),
+\end{equation}
+where the last estimate is the preliminary location estimate of
+\cite{Base}. Below $t_c$ use open cells and above it use missing cells,
+called rare cells on their respective sides. In a finite box their law is
+\begin{equation}\label{ar:weight}
+ \mu(E)\ \propto\ \frac{\lambda^{|E|}}{|\im_{\Z/q\Z} A_E|}.
+\end{equation}
+Below, $A$ is the $k$-boundary and $\lambda=e^t$. Above, $A$ is the
+coboundary from $k$ to $k+1$ and $\lambda=qe^{-t}$. In the interior it
+is the boundary on dual $(d-k)$-cells up to signs. We retain the actual
+finite-box boundary rows until the interior has been isolated.
+
+The proof of the rare-cluster bound in \cite[Section 4]{Base} bounds
+the infinite-volume probability that a marked rare cell belongs to a
+rare cluster reaching distance $R$ by
+\[
+ \sum_{s\ge R-C}(2s+2C+1)^d\Delta^{2(s-1)}
+     (C_1q^{-\gamma})^s,\qquad \gamma=\frac{1}{d2^{d-k}},
+\]
+with constants independent of regular $t$ and large $q$. The distance is
+the maximum coordinate distance between lower corners. We can therefore
+make this bound $O(q^{-A})$ for any fixed $A$ by choosing a fixed
+sufficiently large $R$. The bounded shift of coordinates under duality
+is absorbed into $C$.
+
+\subsection{A ball with an empty exterior}
+Let $\mathcal B_R$ contain the cells whose lower corners are within
+distance $R$ of a root $f$. Write $\rho_R$ for the inclusion probability
+of $f$ under \eqref{ar:weight} restricted to this ball with all exterior
+columns absent. Denote the true rare density by $\rho$.
+
+\begin{lemma}\label{ar:ball}
+For either phase and any fixed $A>0$, a sufficiently large fixed $R$
+gives, uniformly at regular points on the corresponding side,
+\[
+ 0\le \rho-\rho_R\le\min\{C_A q^{-A},\,2q e^{-|t-t_c|}\}.
+\]
+The integrated error on either side is $O_A(q^{-A}\log q)$.
+\end{lemma}
+\begin{proof}
+For a column, its order modulo the subgroup generated by the other
+present columns can only decrease when that subgroup grows. The
+conditional odds equal $\lambda$ divided by this order. Thus the law
+is positively associated and enlarging the allowed column set increases
+it stochastically \cite[Section 2]{Base}. This gives the lower bound in
+each large finite box.
+
+Reveal the exterior of the ball, then iteratively query every unqueried
+column adjacent to a revealed present column. At stopping, no unqueried
+column shares a row with any revealed present column. The conditional
+law on the unqueried set is exactly \eqref{ar:weight} restricted to that
+set, by direct factorization of the images. The exploration can use a
+fixed deterministic ordering, so each revealed history puts no additional
+condition on the unqueried columns. If $f$ remains unqueried its
+conditional probability is at most $\rho_R$. Querying $f$ requires a
+present path from a neighbor of $f$ to the exterior. A segment ending
+at the first exit is a local event inside a fixed enlarged ball. Pass to
+the free-box limit and apply the preceding cluster estimate to the
+finitely many possible neighbors. This proves the first upper bound.
+The conditional odds are at most $\lambda\le2q e^{-|t-t_c|}$ by
+\eqref{ar:match}. Integrating the minimum proves the assertion.
+\end{proof}
+
+\subsection{Series with periodic coefficients}
+Label the two phases by $(j,\sigma)=(k,+1),(d-k,-1)$ even when
+$k=d-k$. Set $y=e^{-|t-t_c|}$. If $s_1,\ldots,s_r$ are the nonzero
+Smith factors of $A_B$, reduction of the Smith form modulo $q$ gives
+\[
+ |\im_{\Z/q\Z}A_B|=\frac{q^r}{g_B(q)},\qquad
+ g_B(q)=\prod_{i=1}^r\gcd(q,s_i).
+\]
+Since $\lambda=q^{j/d} y e^{\sigma\delta}$, the ball density is the
+following function evaluated at $h=\delta$:
+\begin{equation}\label{ar:ballratio}
+ F_\sigma(y,h)=
+ \frac{\displaystyle\sum_{B\subseteq\mathcal B_R,\ f\in B}
+       z^{D_j(B)} y^{|B|}e^{\sigma |B|h}g_B(q)}
+ {\displaystyle 1+\sum_{\varnothing\ne B\subseteq\mathcal B_R}
+       z^{D_j(B)} y^{|B|}e^{\sigma |B|h}g_B(q)} .
+\end{equation}
+The ball and root in each phase are taken in the corresponding lattice.
+We suppress $R,z,q$ in $F_\sigma$. Holding the integer $q$ fixed in
+the coefficients, we expand in the formal variable $z$ before evaluating
+at $q^{-1/d}$. For fixed $R$ all the factors $g_B(q)$ are uniformly
+bounded. Lemma~\ref{ar:size} makes the numerator and the nonconstant
+part of the denominator $O(zy)$ on $0\le y\le1$, $|h|\le1$.
+A finite geometric expansion therefore has error $O(z^{L+1}y)$
+through degree $L$, also after one derivative in $h$.
+The coefficients are polynomials in $y$ with zero constant term and
+analytic in $h$.
+
+Choose $A>(L+1)/d$ in Lemma~\ref{ar:ball} and increase the radius
+further whenever needed. By \eqref{ar:match},
+\begin{equation}\label{ar:implicit}
+ \delta=G(\delta)+O(z^{L+1}),\qquad
+ G(h)=\int_0^1 \big(F_+(y,h)-F_-(y,h)\big)\frac{dy}{y}.
+\end{equation}
+Also
+\begin{equation}\label{ar:jump}
+ J=1-F_+(1,\delta)-F_-(1,\delta)+O(z^{L+1}).
+\end{equation}
+Indeed, the one-sided derivatives at $t_c$ are limits of derivatives
+at regular points approaching from their respective sides. The errors in
+Lemma~\ref{ar:ball} are uniform and the finite ratios are continuous
+up to $y=1$.
+
+Integrating a monomial $y^m$ in \eqref{ar:implicit} divides it by $m$.
+The equation $h=G(h)$ has a unique formal solution with constant term
+zero, obtained one degree at a time since $G$ starts in positive degree.
+Its truncation has residual $O(z^{L+1})$ in \eqref{ar:implicit}. As
+$G'=O(z)$ on the real interval $[-1,1]$ and $\delta=o(1)$, the mean
+value theorem shows that the truncation differs from $\delta$ by
+$O(z^{L+1})$. Substitution into \eqref{ar:jump} gives the required
+expansion. The operations on coefficients use only rational arithmetic,
+including the Taylor coefficients of the exponentials. All factors used
+through degree $L$ have periods dividing $M_L$, so the same is true
+of the coefficients for $\delta$ and $J$.
+
+Such coefficients are unique. If two expansions first disagree in a
+given degree, take $q$ to infinity on a residue class where they differ
+modulo a common period through that degree. Dividing the difference
+by the corresponding power of $z$ gives a contradiction. In particular,
+increasing a sufficiently large ball cannot change a coefficient.
+
+\section{Why the period cannot decrease}\label{ar:exact}
+
+Fix a prime power $p^a\mid M_L$, $a\ge1$. Let $N$ be the minimum
+of $D_j(B)$ over the two degrees with $p^a\mid s(B)$. Then $N\le L$.
+By translation and permutation of the axes we can put a cell of a
+minimizer at $f$ with the specified direction set. These symmetries only
+permute rows and columns and change their signs. Take the ball in
+\eqref{ar:ballratio} large enough to include it.
+
+Compare the coefficient functions at two integer arguments with
+$p$-adic valuations $a-1$ and $a$. Require that neither argument be
+divisible by any prime other than $p$ occurring in a Smith factor of
+any family in either ball. Below degree $N$ all $g_B$ used in the
+expansion agree. At degree $N$ they can only increase in passing to
+valuation $a$, and the factor of the chosen minimizer increases strictly.
+Consequently the two formal solutions of \eqref{ar:implicit} agree
+through degree $N-1$.
+
+At degree $N$ the change in each density in \eqref{ar:jump} is precisely
+the change in its numerator at $y=1,h=0$. Indeed, a change in the
+denominator at degree $N$ is multiplied by a numerator of positive
+degree. A change of $h$ at degree $N$ also carries an additional positive
+power of $z$. The numerator change is nonnegative in both phases and
+positive in at least one. Hence $c_N$ strictly decreases.
+
+If $T$ were a period of $c_N$ with $v_p(T)<a$, choose the two arguments
+congruent to $p^{a-1}$ and $p^a$, respectively, modulo $p^{a+1}$.
+Choose both congruent to $1$ modulo the prime-to-$p$ part of $T$
+and all other primes mentioned above. The Chinese remainder theorem
+gives arbitrarily large such arguments in the same residue class
+modulo $T$, a contradiction. Thus every simultaneous period through
+degree $L$ is divisible by $M_L$.
+
+The jump in the density of satisfied interactions is the jump of the
+$\beta$-derivative. The chain rule makes it
+\[
+ \left(1+z^k e^{-\delta}\right)J .
+\]
+The factor added to $1$ starts in positive degree, so the strict comparison
+at degree $N$ is unchanged. The upper bound on periods was already
+proved for both $\delta$ and $J$.
+
+\section{The cost of a prescribed period}\label{ar:torsion}
+
+Fix $2\le j\le d-2$. For $m\ge2$ put
+\[
+ N_j(m)=\min\{D_j(B):m\mid s(B)\}.
+\]
+We will show that a single family realizes this divisibility at a
+cost comparable to $\log m$.
+
+\begin{lemma}\label{ar:smith}
+The product of the nonzero Smith factors of $A_B$ is at most
+$(2j)^{D_j(B)/(2d)}$.
+\end{lemma}
+\begin{proof}
+We give the vertical contraction argument of \cite{Cycle}. Use the
+complex consisting of $B$ and its faces, with no higher cells.
+Choose a coordinate $i$ with $n_i$ maximal in the notation of
+Lemma~\ref{ar:size}. Call a cell vertical if its active axes include
+$i$, and horizontal otherwise. Let $V_l$ be the subgroup of the
+$l$-chains spanned by vertical cells. In each degree put
+\[
+ K_l=V_l+\partial V_{l+1}.
+\]
+After projecting away vertical faces, the boundaries of vertical
+$(l+1)$-cells are consecutive differences of horizontal $l$-cells
+along lines in direction $i$. Each line gives the incidence matrix
+of a union of finite paths. Thus the projected boundaries are
+independent over $\Z$ and their quotient is free on the components
+of these paths, including isolated vertices. It follows that the
+sum defining $K_l$ is direct. The boundary maps $V_l$ isomorphically
+onto $\partial V_l$ and kills $\partial V_{l+1}$. Hence $K$ is acyclic
+and the quotient complex has the original homology.
+
+In the displayed path basis each surviving horizontal $j$-cell has
+$2j$ distinct horizontal facets even after projection along $i$.
+Its boundary therefore has norm $\sqrt{2j}$. The rank of the
+quotient boundary is at most $r(B)-n_i$, since the $n_i$ independent
+vertical boundaries vanish in the quotient. This is at most
+$D_j(B)/d$ by the choice of $i$. By the free-quotient argument of Lemma~\ref{ar:size} the boundary cokernels before and after contraction have the
+same torsion. Its order divides every nonzero minor of maximal rank
+in the quotient. Hadamard's inequality proves the bound, including the
+rank-zero case by the empty product convention.
+\end{proof}
+
+\begin{lemma}\label{ar:cubical}
+For each $m\ge2$ there is a family of $O_j(\log m)$ unit $j$-cells
+in $\Z^{j+2}$ for which the torsion of the boundary cokernel is
+$\Z/m\Z$. In degree two one can take exactly
+\begin{equation}\label{ar:count}
+ 65+167n+59w
+\end{equation}
+squares, where $n=\lfloor\log_2 m\rfloor$ and $w$ counts the ones
+after the leading digit in the binary expansion of $m$.
+\end{lemma}
+
+The idea of imposing a relation by successive doublings is classical.
+See Speyer \cite{Speyer} and the bounded-degree simplicial construction
+of Newman \cite[Section 3]{Newman}. We need unit cubes in a prescribed
+ambient dimension. The construction below uses two running homology
+classes. They are represented at each step by the same two squares in
+a box of fixed cross section.
+
+\begin{proof}
+Use coordinates $(x,y,u,t)$, with $t$ indexing the layers. In the
+$xy$-plane put
+\[
+ S_a=[a,a+1]\times[1,2],\quad
+ A=S_{-2},\quad B=S_1,\quad C=S_3,\quad D=S_5,\quad
+ P=[0,7]\times[0,3].
+\]
+Here the letters refer to planar squares or rectangles. By the loop
+of a rectangle we mean its counterclockwise boundary. All the surfaces
+below are subdivided into unit squares.
+
+\smallskip\noindent
+\emph{Copying a loop.}
+We first describe five layers that carry the input loops at $u=0$
+to prescribed output loops at $u=0$. Assign each copy a distinct
+nonzero integral height $h$ in coordinate $u$. When a loop has two
+outputs the heights have opposite signs. There is one output per
+target, and all source and target squares belong to $A,B,C,D$.
+Times below are relative to the first layer.
+\begin{enumerate}
+\item Carry each distinct input loop once along $0\le t\le1$.
+At $t=1$ take the product of the loop with the interval from $0$
+to $h$ in coordinate $u$ for each copy. Carry the lifted loop from
+$t=1$ to $t=2$.
+\item For a copy from $S_a$ to $S_b$, take the smallest rectangle
+$R$ containing both. In $u=h$ use the boundary of the three-dimensional
+box $R\times[2,3]$, with the relative interiors of $S_a$ at time $2$
+and $S_b$ at time $3$ removed. These are two disjoint discs on
+opposite ends of a sphere. The remaining annulus identifies the two
+loop classes with the same sign, since the two ends have opposite
+orientations. This also applies when $a=b$.
+\item Carry the target loop to time $4$, return it to $u=0$ in
+that layer and carry it to time $5$.
+\end{enumerate}
+
+At time $1$ the two copies of a common source meet just at the
+source loop. Different sources have disjoint footprints. Between
+times $2$ and $3$ the annuli lie at distinct heights, and their
+contacts with the incoming and outgoing cylinders are exactly the
+rims of the deleted squares. At time $4$ the target footprints are
+disjoint. These observations exclude any unintended identifications.
+
+\smallskip\noindent
+\emph{Reading the digits.}
+Start with copies $A\to A,B$ at heights $1,-1$, respectively.
+For each digit $e$ following the leading one, append the five layers
+with the following assignments, omitting the last column when $e=0$:
+\[
+ \begin{array}{c|rrrr}
+ \text{source}&A&B&B&A\\
+ \text{target}&A&B&C&D\\
+ h&2&1&-1&-2
+ \end{array}
+\]
+At local time $5$, in $u=0$, add $P$ with the open squares $B,C$
+and, if $e=1$, $D$ removed. Its outer loop represents the sum of
+the loops of the holes. Carry this outer loop and the loop of $A$
+to time $6$. There add $P$ with the interior of $B$ removed. Carry
+the loops of $A$ and $B$ to time $7$, ready for the next digit.
+The holes are disjoint and strictly inside $P$, and $A$ is disjoint
+from $P$. After the last digit fill $B$ with a disc, leaving $A$
+uncapped. Figure~\ref{ar:digit} shows the addition step.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=.86cm,y=.78cm,>=stealth,line cap=round,line join=round]
+\definecolor{abit}{RGB}{29,86,115}
+\definecolor{bbit}{RGB}{163,68,23}
+\foreach \y in {0,1,2,3} {
+ \draw[gray!20] (0,\y)--(11,\y);
+}
+\foreach \x/\lab in {0/0,1/1,3/2,5/3,7/4,8/5,10/6,11/7}{
+ \node[below,text=gray!80!black] at (\x,-.4) {\scriptsize $\lab$};
+}
+\node[left,text=gray!80!black] at (-.25,-.72) {\scriptsize $t$};
+\draw[abit,very thick,->] (0,3)--(11,3);
+\draw[abit,thick,->] (1,3)--(3,2)--(7,2)--(8,2);
+\draw[bbit,very thick] (0,0)--(1,0);
+\draw[bbit,thick,->] (1,0)--(8,0);
+\draw[bbit,thick,->] (1,0)--(3,1)--(7,1)--(8,1);
+\foreach \y/\col in {3/abit,0/bbit}{\fill[\col] (1,\y) circle (2.4pt);}
+\foreach \y/\lab in {0/B,1/C,2/D}{
+ \node[above,fill=white,inner sep=1pt] at (6.2,\y+.1) {\small $\lab$};
+ \draw[black!75,thick] (8,\y)--(8.6,1);
+}
+\draw[black!75,thick,->] (8.6,1)--(10,1)--(11,1);
+\fill (8.6,1) circle (2.2pt);
+\node[above] at (9.45,1) {\small $\partial P$};
+\node[left,abit] at (0,3) {$a$};
+\node[left,bbit] at (0,0) {$b$};
+\node[right,abit] at (11,3) {$a$};
+\node[right] at (11,1) {$2b+a$};
+\end{tikzpicture}
+\caption{The digit $1$ acts on the classes $a=[A]$ and $b=[B]$.
+Each line represents a family of loops. The branches from $a$ and
+$b$ reach the holes $D$ and $C$, respectively. The outer loop of
+$P$ carries their sum with the copy at $B$. For the digit $0$ remove
+the branch to $D$ and leave that hole filled. The diagram records
+the identifications of classes, omitting the height coordinate.}
+\label{ar:digit}
+\end{figure}
+
+
+\smallskip\noindent
+\emph{Homology and size.}
+Let $X$ be the resulting complex and let $S$ be the disjoint union
+of the seam circles. Include all boundary circles of the pieces,
+in particular the common circle just before each split and both
+uncapped end circles. The relative cellular chains of $(X,S)$ split
+over the pieces, each taken relative to its entire boundary.
+These pieces are oriented genus-zero surfaces with nonempty boundary.
+Their relative second homology groups are infinite cyclic on the
+orientation classes and their relative first homology groups are free.
+Thus in the sequence
+\[
+ H_2(X,S)\longrightarrow H_1(S)\longrightarrow H_1(X)
+                   \longrightarrow H_1(X,S)
+\]
+the first map gives exactly the oriented boundary relations and the
+last group is free. The group presented by the seam generators and
+the boundary relations injects into $H_1(X)$ with free quotient.
+All homology groups here use integer coefficients.
+
+The annuli identify consecutive copies of each generator. The start
+gives $[B]=[A]$ and a digit replaces the two classes by
+\[
+ ([A],[B])\longmapsto ([A],\,2[B]+e[A]).
+\]
+Each relation before the cap eliminates a new generator with unit
+coefficient. The cap imposes $m[A]=0$. The presented group is
+therefore $\Z/m\Z$, which proves the torsion assertion for $j=2$.
+
+Each copy from $S_a$ to $S_b$ uses $4(1+|a-b|)$ squares on the
+punctured box, $8|h|$ on the two height changes and $12$ on the
+three unit time intervals after the split. Each distinct input uses
+another four squares before splitting. Thus the start uses $64$
+squares. A digit uses $96+60e$ squares through the copying step and
+$(19-e)+24+20+8$ more to complete it. The final cap costs one
+square, giving \eqref{ar:count}.
+
+For higher degrees, put $X$ in a containing grid box $Q$.
+All side lengths except the last are bounded and the last is
+$5+7n$. Replace $X$ by
+\[
+ (X\times[0,1])\ \cup\ (Q\times\{0,1\}).
+\]
+The two halves retract onto the respective full caps and meet in
+a copy of $X$. Mayer--Vietoris shifts reduced homology up by one.
+The containing box $Q\times[0,1]$ still has $O(\log m)$ cells of all
+dimensions. Iterate $j-2$ times and take all $j$-cells. Neither the
+higher cells nor unused lower rows change the torsion in question,
+by the free-quotient argument of Lemma~\ref{ar:size}.
+\end{proof}
+
+Together the two lemmas give
+\begin{equation}\label{ar:cost}
+ \frac{2d\log m}{\log(2j)}\le N_j(m)\le C_{d,j}\log m,
+\end{equation}
+using zero padding in the extra coordinates and $D_j(B)\le(d-j)|B|$.
+For $2\le k\le d-2$ the first order at which $p^a\mid M_L$ is
+$\min\{N_k(p^a),N_{d-k}(p^a)\}$. This follows from the prime-power
+criterion for a least common multiple. A composite integer with
+several prime factors need not be witnessed by a single family at
+the first order at which it divides $M_L$.
+
+For suitable positive constants $c,C$ depending only on $d$,
+\[
+ \lcm(1,\ldots,\lfloor e^{cL}\rfloor)
+ \ \mid\ M_L\ \mid\
+ \lcm(1,\ldots,\lfloor e^{CL}\rfloor).
+\]
+Indeed the construction realizes every integer up to the first
+cutoff, and the determinant bound applies to each individual Smith
+factor. The least common multiple up to $n$ lies between
+$2^n/(n+1)$ and $n!$. For the lower bound, every $\binom{n}{r}$
+divides this least common multiple, since each power of a prime
+up to $n$ contributes at most one to the valuation in the factorial
+formula. The largest binomial coefficient is at least the average.
+This proves the asserted growth of $M_L$. For $k=d-1$ the two degrees
+are $1$ and $d-1$, covered by Lemma~\ref{ar:size}. This completes
+the proof of Theorem~\ref{ar:main}.
+
+\subsection{Increasing the truncation order}\label{ar:grow}
+The quantitative bounds in the companion calculation \cite[Sections
+5--6]{Cycle} also apply to the jumps. We record the transfer, since
+the period $M_L$ can be much larger than $q$ in this regime.
+
+\begin{corollary}\label{ar:uniform}
+Set $P_*=d2^d$, $B_*=P_*+d$ and $\tau=1/(3dB_*)$.
+For either jump, the coefficient of order $n\ge1$ is bounded in
+absolute value by $(C_d(n+1)^{B_*})^n$ uniformly in the integer $q$.
+For $q$ sufficiently large and $1\le L\le q^\tau$ the absolute error
+after degree $L$ is at most $C_d q^{-(L+1)/(2d)}$.
+\end{corollary}
+
+\begin{proof}
+Take $R=\lceil C_0(L+1)\rceil$ in both balls, with $C_0$ sufficiently
+large. The sum in Section~\ref{ar:ratios} is then $O_d(q^{-4(L+1)})$
+after the union bound, by absorbing the factors exponential in $s$
+into $q^{\gamma s/2}$. Splitting the integral as in Lemma~\ref{ar:ball}
+at $|t-t_c|=(4(L+1)+1)\log q$ gives an error $O_d(q^{-3(L+1)})$
+in both the exact ratio equations \eqref{ar:implicit} and
+\eqref{ar:jump}.
+
+The counting lemma of \cite[Section 6]{Cycle} bounds the number
+of subsets of the ball of defect $n$ by $(C_dR^{P_*})^n$.
+Its proof counts partial vertices, those incident to some but not
+all possible cells. At most $2^d n$ such vertices occur, and their
+incidences and the full or empty status of each remaining component
+determine the family. The same bound for lower corners follows by
+enlarging the center ball by one unit. In conjunction with
+Lemma~\ref{ar:smith} this bounds the nonempty weights in absolute
+sum by $C_d yR^{P_*}|z|$ when
+\[
+ |z|\le r=c_0R^{-B_*},\qquad |h|\le R^{-d},
+\]
+with $c_0$ small. Here $z$ is a complex variable and the Smith
+factors are still evaluated at the fixed integer $q$.
+Indeed $|B|\le C_dR^d$, so the exponential factors are bounded and
+an $h$ derivative costs at most $C_dR^d$.
+
+Thus the denominators stay at least $1/2$ in modulus. By taking
+$c_0$ smaller, $G$ maps the $h$ disk into itself with derivative
+bounded by $1/2$. Iteration gives an analytic fixed point $h_*(z)$.
+The function $1-F_+(1,h_*)-F_-(1,h_*)$ and its product with
+$1+z^k e^{-h_*}$ are analytic and uniformly bounded on the $z$
+disk. For fixed $L$, the contour error and the formal calculation
+of Section~\ref{ar:ratios} identify their coefficients through
+degree $L$. Cauchy's estimate with $L=n$ gives the first bound.
+
+At $z=q^{-1/d}$ in the claimed range, the fixed-order expansion gives
+$|\delta|\le C_d q^{-1/d}\le R^{-d}$ and $z/r\le C_d q^{-2/(3d)}
+\le q^{-1/(2d)}$. The contraction controls $|\delta-h_*(z)|$ by
+twice the error in \eqref{ar:implicit}. Both observables have
+bounded $h$ derivatives on the disk. The geometric majorant for
+their Taylor tails now gives the second bound.
+\end{proof}
+
+\section{A 24-square witness in dimension four}\label{ar:example}
+
+For $d=4$ and $k=2$ a much smaller example detects parity.
+Number the axes from $1$ to $4$. Each row of the table specifies a
+pair of active axes and the lower corners of the corresponding unit
+squares. Write $abcd$ for $(a,b,c,d)$. Number the squares from $1$
+to $24$ by reading the rows in order, from left to right.
+\[
+\begin{array}{c|l}
+\text{axes}&\text{lower corners}\\ \hline
+12& 0001,\ 0011,\ 0110,\ 0111,\ 1001,\ 1011,\ 1101,\ 1110\\
+13& 0001,\ 0100,\ 1001,\ 1201\\
+14& 0100,\ 0210,\ 1110,\ 1210\\
+23& 0001,\ 1101,\ 2001,\ 2101\\
+24& 0110,\ 2110\\
+34& 0100,\ 1100
+\end{array}
+\]
+The family lies in $[0,2]^2\times[0,1]^2$. Each of the $48$ edges is
+incident to exactly two squares. The graph joining squares across edges
+is connected. Orient each square by increasing coordinate order. An
+edge with incidence signs $a,b$ in squares $i,j$ gives the equation
+$x_j=-abx_i$ on the coefficients of a $2$-cycle. Along the cycle
+\[
+ 3,\quad21,\quad4,\quad18,\quad24,\quad10,\quad3
+\]
+the successive ratios are $+,-,+,-,-,+$, with product $-1$. These
+incidences can be read from the table or checked with the accompanying
+script. Eliminating along a spanning tree yields $23$ unit pivots.
+The final column has entries $0,\pm2$, at least one nonzero by the
+cycle. Thus the Smith factors are $23$ ones and a single $2$. Since
+$D_2=4\cdot24-2\cdot24=48$, the period $M_{48}$ is even. This gives
+an upper bound on the first occurrence of parity in the jump.
+
+\section{Open problems}\label{ar:open}
+\begin{enumerate}
+\item At what order does parity first enter the jump in dimension four?
+The family in Section~\ref{ar:example} gives an upper bound, but
+Lemma~\ref{ar:size} uses only projections and loses the geometry of a
+minimal torsion family.
+\item Are there asymptotic constants for the first order detecting
+$p^a$, as $a$ grows at fixed $p$ or as $p$ varies? The lower and
+upper bounds in \eqref{ar:cost} have different constants.
+\item What is the period of one coefficient $c_n$? The first occurrence
+argument fixes the simultaneous period through order $n$. Later
+coefficients can also involve products with signs coming from the
+denominator.
+\item For $d\ne 2k$, does the expansion of the transition point itself
+detect arithmetic in the intermediate degrees? The subtraction in
+\eqref{ar:implicit} permits cancellation between the phases.
+\item After fixing compatible residue classes at every order, can one
+control the growth of the coefficients well enough to decide convergence?
+The radii used in Corollary~\ref{ar:uniform} shrink with the order,
+so the bounds give no common disk of analyticity.
+\end{enumerate}
+
+\section*{Funding}
+The research program of which this paper forms a part was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, the Israel Science Foundation (grant 4101/25), and Axia through the BRAG Research Partnership. Google Cloud provided computational resources to the research program through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is among the funders listed above.
+
+\section*{Code and data availability}
+The accompanying \texttt{witness.py} and \texttt{binary.py} scripts
+use only the Python standard library. They construct the squares in
+Sections~\ref{ar:torsion} and~\ref{ar:example} and check their integer
+boundary matrices. No external dataset is required.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The author directed the research program on open problems in mathematical
+physics. \mbox{OpenAI Codex} sessions using Math Brain and the Brain framework
+\cite{MathBrain,Framework}
+developed the proofs, wrote the manuscript and verification scripts,
+and checked intermediate arguments. The finite-ball expansion and
+vertical contraction arose in the companion investigation \cite{Cycle}.
+Separate sessions checked the comparison of coefficient periods and the
+cubical construction, and contributed the smaller parity witness.
+The accompanying \texttt{PROVENANCE.md} identifies the contributions
+and the scope of the internal checks. The proofs use the large-$q$
+phase estimates of \cite{Base}. Responsibility for the paper rests with the author.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AF} M.~Aizenman and J.~Fr\"ohlich,
+\emph{Topological anomalies in the $n$ dependence of the $n$-states
+Potts lattice gauge theory}, Nuclear Phys. B \textbf{235} (1984), 1--18.
+\url{https://doi.org/10.1016/0550-3213(84)90144-5}
+\bibitem{BBGM} M.~Beck, F.~Breuer, L.~Godkin and J.~L.~Martin,
+\emph{Enumerating colorings, tensions and flows in cell complexes},
+J. Combin. Theory Ser. A \textbf{122} (2014), 82--106.
+\url{https://arxiv.org/abs/1212.6539}
+\bibitem{BM} P.~Br\"and\'en and L.~Moci,
+\emph{The multivariate arithmetic Tutte polynomial},
+Trans. Amer. Math. Soc. \textbf{366} (2014), 5523--5540.
+\url{https://doi.org/10.1090/S0002-9947-2014-06092-3}
+\bibitem{DS} P.~Duncan and B.~Schweinhart,
+\emph{Topological phases in the plaquette random-cluster model and Potts lattice gauge theory},
+Comm. Math. Phys. \textbf{406} (2025), 145.
+\url{https://doi.org/10.1007/s00220-025-05322-5}
+\bibitem{GGZ} P.~Ginsparg, Y.~Y.~Goldschmidt and J.-B.~Zuber,
+\emph{Large $q$ expansions for $q$-state gauge-matter Potts models
+in Lagrangian form}, Nuclear Phys. B \textbf{170} (1980), 409--432.
+\url{https://doi.org/10.1016/0550-3213(80)90419-8}
+\bibitem{Hatcher} A.~Hatcher, \emph{Algebraic Topology},
+Cambridge University Press, 2002.
+\url{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}
+\bibitem{LW} L.~H.~Loomis and H.~Whitney,
+\emph{An inequality related to the isoperimetric inequality via the
+projection of a set}, Bull. Amer. Math. Soc. \textbf{55} (1949), 961--962.
+\bibitem{Newman} A.~Newman,
+\emph{Small simplicial complexes with prescribed torsion in homology},
+Discrete Comput. Geom. \textbf{62} (2019), 433--460.
+\url{https://arxiv.org/abs/1707.09271}
+\bibitem{Framework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrain} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for
+multi-agent mathematical research}, 2026.
+\url{https://doi.org/10.5281/zenodo.24156239}
+\bibitem{Base} Y.~Shmalo, \emph{Area and perimeter laws for Potts lattice
+gauge theories at large $q$}, preprint, 2026.
+\url{https://doi.org/10.5281/zenodo.25738375}
+\bibitem{Cycle} Y.~Shmalo, \emph{The first cycle correction to the
+Potts gauge transition}, manuscript, December 2026.
+\bibitem{Speyer} D.~E.~Speyer, answer to
+\emph{Small simplicial complexes with torsion in their homology?},
+MathOverflow, 2010. \url{https://mathoverflow.net/a/17852}
+\end{thebibliography}
+\clearpage
+\renewcommand{\arraystretch}{1.28}
+\section*{Notation}
+\small
+\noindent
+\begin{tabular}{@{}p{.235\linewidth}p{.665\linewidth}@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$d,k,q$ & Ambient dimension, interaction degree and number of states
+ (Section~\ref{ar:start})\\
+$v,t,t_c$ & Activity, log activity and its transition value
+ (Section~\ref{ar:start})\\
+$z,\delta$ & Expansion variable $q^{-1/d}$ and shift $t_c-(k/d)\log q$
+ (Section~\ref{ar:start})\\
+$P(t),J(q)$ & Pressure per interaction and the jump of its $t$ derivative
+ (Section~\ref{ar:start})\\
+$A_B,r(B)$ & Integral boundary on a family of cells and its rational rank
+ (Section~\ref{ar:start})\\
+$D_j(B),s(B)$ & Defect $d\,r(B)-j|B|$ and largest Smith factor
+ (Section~\ref{ar:start})\\
+$M_L,c_n$ & Least period through order $L$ and coefficient of order $n$
+ (Theorem~\ref{ar:main})\\
+$n_i,P_i$ & Number of cells using axis $i$ and set of projections
+ of the others (Lemma~\ref{ar:size})\\
+$\rho,\rho_R$ & Rare density and its empty-exterior approximation
+ (Lemma~\ref{ar:ball})\\
+$j,\sigma$ & Phase degree and shift sign, $(k,+1)$ or $(d-k,-1)$
+ (Section~\ref{ar:ratios})\\
+$\lambda,y,h$ & Rare activity, $e^{-|t-t_c|}$ and shift variable
+ (Section~\ref{ar:ratios})\\
+$g_B,F_\sigma,G$ & Smith weight, local density ratio and integrated
+ phase difference (Section~\ref{ar:ratios})\\
+$N_j(m)$ & Least defect of a single family with $m\mid s(B)$
+ (Section~\ref{ar:torsion})\\
+$A,B,C,D,P$ & Local names for planar rectangles in the construction
+ (Lemma~\ref{ar:cubical})\\
+$P_*,B_*,\tau$ & Counting, disk and truncation exponents
+ (Corollary~\ref{ar:uniform})\\
+\bottomrule
+\end{tabular}
+\normalsize
+\end{document}

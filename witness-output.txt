@@ -1,0 +1,10 @@
+faces 24 edges 48 ranks Q,2,3,5,7 [24, 23, 24, 24, 24]
+cycle [3, 21, 4, 18, 24, 10, 3] sign ratios [1, -1, 1, -1, -1, 1]
+Connected twisted signed incidence. Smith diagonal 1 x 23, 2.
+Every single deletion gives full column rank over F2.
+Order upper bound for parity 48
+Checking the supplementary 52-square construction.
+faces 52 edges 104
+ranks Q,2,3,5,7 [52, 51, 52, 52, 52]
+Connected twisted signed incidence. Smith diagonal 1 x 51, 2.
+Every single deletion gives full column rank over F2.
